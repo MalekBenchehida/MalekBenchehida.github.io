@@ -1281,8 +1281,8 @@
                 <!-- Hard-hitting Engineering Metrics HUD -->
                 <div class="benchmarks-strip">
                     <div class="hud-card">
-                        <div class="hud-metric">0.9039</div>
-                        <div class="hud-label">Multimodal Clinical ML AUROC (+11 Detected)</div>
+                        <div class="hud-metric">0.906</div>
+                        <div class="hud-label">Test ROC-AUC // T2D Multimodal ML (83.7% Acc)</div>
                     </div>
                     <div class="hud-card">
                         <div class="hud-metric">632x</div>
@@ -1732,7 +1732,7 @@
                             </div>
 
                             <p style="color: var(--neon-cyan); font-family: var(--font-mono); font-size: 0.88rem; margin: 4px 0 12px 0;">
-                                // 4-STAGE MULTIMODAL DEEP LEARNING &amp; CLINICAL DISCRIMINATION (0.9039 AUROC)
+                                // COMPLETED: OPPORTUNISTIC TYPE 2 DIABETES DETECTION (0.906 TEST ROC-AUC)
                             </p>
 
                             <ul class="timeline-bullets">
@@ -1743,7 +1743,10 @@
                                     <strong>Defeating the Memorization Trap:</strong> Diagnosed early scanner artifact overfitting (0.17 train vs 0.67 val loss) and engineered clinical data augmentations (&plusmn;7&deg; rotations, translations, contrast jitter) while <em>strictly prohibiting horizontal flips</em> to preserve true anatomical cardiac orientation&mdash;collapsing the generalization gap down to <strong>0.04</strong>.
                                 </li>
                                 <li>
-                                    <strong>Multimodal Late Fusion (0.9039 AUROC):</strong> Modeled non-image clinical tabular predictors (Age, BMI, Sex, Married, SDI) with Gradient Boosted Decision Trees (0.8929 baseline AUC), then engineered a late fusion architecture integrating continuous radiograph risk scores with tabular embeddings&mdash;elevating discrimination to <strong>0.9039 AUROC</strong> and detecting <strong>+11 occult diabetic patients</strong> with silent cardiomegaly or vascular calcification missed by clinical paperwork alone.
+                                    <strong>Multimodal Late Fusion &amp; Unseen Test Evaluation (0.906 ROC-AUC):</strong> Modeled non-image clinical tabular predictors (Age, BMI, Sex, Married, SDI) with Gradient Boosted Decision Trees (0.8929 baseline AUC), then fused continuous DenseNet-121 radiograph risk scores with tabular data&mdash;achieving <strong>0.906 test ROC-AUC</strong> (95% CI: 0.861&ndash;0.944) and <strong>83.7% accuracy</strong> on an unseen cohort (<em>n</em> = 190).
+                                </li>
+                                <li>
+                                    <strong>Clinical Impact:</strong> Demonstrated that chest radiographs add independent predictive signal beyond patient history alone, increasing test-set diabetes recall from <strong>63.6% (metadata-only) to 69.1% (multimodal)</strong> and catching <strong>+11 occult diabetic patients</strong> with silent cardiomegaly or vascular calcification.
                                 </li>
                                 <li>
                                     <strong>"Jenga" Feature Ablation Study:</strong> Systematically removed individual feature tiers to uncover foundational biological anchors (Age -0.126 AUC, BMI -0.052 AUC), verified the CXR imaging score as an orthogonal booster (+4.7% recall lift), and pruned 7 collinear census sub-scores to eliminate noise and push performance past 0.90.
@@ -2009,8 +2012,8 @@
    - Scalable donation platform, Next.js/Supabase, zero duplicate webhook retries
 2. <span class="term-cyan">CAS Enterprise Inc.</span> (Aug 2023 - June 2026): DevOps & Full Stack
    - AWS to Azure migration, 99/100 Lighthouse score, 91% CI/CD speedup, SQL OOM fix
-3. <span class="term-cyan">Chicago Tech Circle</span> (Sept 2026 - Present): ML Researcher
-   - 0.9039 AUROC Multimodal Late Fusion (DenseNet-121 + GBDT), +11 occult cases detected
+3. <span class="term-cyan">Chicago Tech Circle</span> (Completed): Opportunistic T2D Multimodal ML
+   - 0.906 test ROC-AUC (83.7% acc, n=190), recall lift 63.6% -> 69.1%
    - Type <span class="term-pink">'ctc'</span> for the full 4-stage engineering breakdown!
 4. <span class="term-cyan">UIC Software Research</span> (Jun 2024 - Jul 2024): Security Intern
    - Evaluated LLM prompt injection risks & consumer data security`,
@@ -2038,7 +2041,7 @@
 • Correlation analysis proved low correlation between vision and clinical scores (r = 0.169),
   confirming orthogonal, non-redundant diagnostic signal.`,
 
-            'metrics': `• <span class="term-cyan">0.9039 AUROC</span> Multimodal CXR Late Fusion (+11 occult cases caught)
+            'metrics': `• <span class="term-cyan">0.906 ROC-AUC</span> Unseen test T2D Multimodal ML (83.7% acc, 69.1% recall)
 • <span class="term-cyan">632x</span> Throughput advantage on Jetson Thor ARM64 LightGBM
 • <span class="term-cyan">98.6%</span> Latency cut for sales playbook automation (18h -> 15m)
 • <span class="term-cyan">99/100</span> Lighthouse performance score (Next.js SSR & 1.2s LCP)
